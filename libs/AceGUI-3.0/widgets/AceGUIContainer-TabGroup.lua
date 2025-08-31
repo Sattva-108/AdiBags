@@ -27,7 +27,7 @@ local rowends = {}
 local wow_406
 do
 	local _,wow_build = GetBuildInfo()
-	wow_406 = tonumber(wow_build) >= 13596
+	wow_406 = (tonumber(wow_build) or 0) >= 13596
 end
 
 --[[-----------------------------------------------------------------------------
