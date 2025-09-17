@@ -65,7 +65,11 @@ function mod:AssignItems(section, category, ...)
 	local key = section and category and (section..'#'..category) or nil
 	for i = 1, select('#', ...) do
 		local itemId = select(i, ...)
-		mod.db.profile.overrides[itemId] = key
+		if category == L["Free space"] then
+			self.db.profile.overrides[itemId] = false
+		else
+			self.db.profile.overrides[itemId] = key
+		end
 	end
 	self:SendMessage('AdiBags_OverrideFilter', section, category, ...)
 	self:SendMessage('AdiBags_FiltersChanged')
@@ -315,7 +319,11 @@ end
 local function Tooltip_Update(header)
 	if GetCursorInfo() == "item" then
 		GameTooltip:SetOwner(header, "ANCHOR_TOPLEFT", 0, 0)
-		GameTooltip:AddLine(L["Drop your item there to add it to this section."])
+		if header == L["Free space"] then
+			GameTooltip:AddLine(L["Drop your item here to remove it from all sections."])
+		end
+		
+		GameTooltip:AddLine(L["Drop your item here to add it to this section."])
 		GameTooltip:Show()
 	elseif GameTooltip:GetOwner() == header then
 		GameTooltip:Hide()
